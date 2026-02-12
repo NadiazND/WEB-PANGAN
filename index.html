@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PT Pangan Nusantara — Company Profile</title>
+  <meta name="description" content="PT Pangan Nusantara | Spesialis pangan: produksi, pengolahan, dan ekspor. Company profile profesional." />
+  <meta name="theme-color" content="#2E8B57">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ===== Global ===== */
+    :root{
+      --bg:#FAF7F2;
+      --card:#FFFFFF;
+      --accent:#2E8B57;
+      --accent-2:#F57C00;
+      --muted:#6B6B6B;
+      --radius:12px;
+      --shadow:0 10px 30px rgba(16,24,40,0.08);
+      --gap:18px;
+      --maxw:1200px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial;
+      background:var(--bg);
+      color:#111;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      -webkit-text-size-adjust:100%;
+    }
+    a{color:inherit}
+    img{display:block;max-width:100%;height:auto}
+
+    /* ===== Site container ===== */
+    .site{
+      max-width:var(--maxw);
+      margin:0 auto;
+      padding:20px;
+    }
+
+    /* ===== Header (improved) =====
+       - Left: logo + company title + tagline
+       - Right: navigation + CTA
+       - Sticky on top for desktop; collapsible on mobile
+    */
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding:12px 16px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.85));
+      border-radius:12px;
+      box-shadow:var(--shadow);
+      position:sticky;
+      top:12px;
+      z-index:40;
+      backdrop-filter: blur(6px);
+    }
+
+    /* Brand block */
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      min-width:0;
+    }
+    .logo{
+      width:64px;
+      height:64px;
+      border-radius:12px;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#fff;
+      font-weight:800;
+      font-size:20px;
+      box-shadow:0 8px 24px rgba(46,139,87,0.12);
+      flex-shrink:0;
+    }
+    .brand-text{
+      display:flex;
+      flex-direction:column;
+      min-width:0;
+    }
+    .brand-text .title{
+      font-size:18px;
+      font-weight:700;
+      line-height:1;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .brand-text .tagline{
+      font-size:13px;
+      color:var(--muted);
+      margin-top:4px;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+
+    /* Navigation */
+    nav.primary{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .nav-list{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      margin-right:8px;
+      flex-wrap:wrap;
+    }
+    .nav-link{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 12px;
+      border-radius:10px;
+      text-decoration:none;
+      color:var(--muted);
+      font-weight:600;
+      font-size:14px;
+      transition:background .18s, color .18s, transform .12s;
+    }
+    .nav-link:hover{background:rgba(46,139,87,0.06);color:var(--accent);transform:translateY(-1px)}
+    .nav-link.active{background:rgba(46,139,87,0.12);color:var(--accent);box-shadow:inset 0 -2px 0 rgba(46,139,87,0.06)}
+
+    /* CTA in header */
+    .header-cta{display:flex;gap:8px;align-items:center}
+    .btn{
+      padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:700;font-size:14px;
+    }
+    .btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(46,139,87,0.12)}
+    .btn-ghost{background:transparent;border:1px solid rgba(16,24,40,0.06);color:var(--muted)}
+
+    /* Hamburger for mobile */
+    .hamburger{
+      display:none;
+      background:transparent;border:0;padding:8px;border-radius:8px;cursor:pointer;
+    }
+    .hamburger svg{width:22px;height:22px;color:var(--muted)}
+
+    /* Mobile menu (overlay) */
+    .mobile-menu{
+      display:none;
+      position:fixed;
+      inset:0;
+      background:rgba(8,12,20,0.45);
+      z-index:60;
+      align-items:flex-start;
+      justify-content:flex-end;
+      padding:20px;
+    }
+    .mobile-panel{
+      width:320px;
+      max-width:92%;
+      background:#fff;
+      border-radius:12px;
+      padding:16px;
+      box-shadow:0 30px 80px rgba(16,24,40,0.3);
+    }
+    .mobile-panel .nav-link{display:block;padding:12px;border-radius:8px;margin-bottom:6px}
+
+    /* ===== Page sections (kept responsive) ===== */
+    .hero{
+      display:grid;
+      grid-template-columns:1fr 480px;
+      gap:20px;
+      align-items:center;
+      margin-top:18px;
+    }
+    .card{background:var(--card);border-radius:12px;box-shadow:var(--shadow);padding:18px}
+    .kicker{display:inline-block;background:var(--accent);color:#fff;padding:6px 12px;border-radius:999px;font-weight:700;font-size:13px}
+    .hero-title{font-size:28px;margin:12px 0 8px;line-height:1.05}
+    .lead{color:var(--muted);margin:0 0 16px}
+    .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+    .stats{display:flex;gap:12px;margin-top:16px}
+    .stat{background:linear-gradient(180deg,#fff,#fbfbfb);padding:12px;border-radius:10px;flex:1;text-align:center;box-shadow:0 6px 18px rgba(16,24,40,0.04)}
+    .stat strong{display:block;font-size:20px;color:var(--accent)}
+
+    .hero-visual{border-radius:12px;overflow:hidden;box-shadow:var(--shadow);height:320px;background:#fff;display:flex;align-items:center;justify-content:center}
+    .hero-visual img{width:100%;height:100%;object-fit:cover;display:block}
+
+    /* About / Angka Kunci */
+    .about{display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:start;margin-top:18px}
+    .key-numbers{display:flex;flex-direction:column;gap:12px}
+    .key-row{display:flex;gap:12px;align-items:center}
+    .key-value{background:linear-gradient(180deg,#fff,#fbfbfb);padding:12px;border-radius:10px;min-width:92px;text-align:center;box-shadow:0 6px 18px rgba(16,24,40,0.04)}
+    .key-value strong{display:block;color:var(--accent);font-size:18px}
+    .key-label{color:var(--muted);font-size:13px}
+
+    /* Produk grid */
+    .products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:12px}
+    .product-card{display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:10px;background:var(--card);box-shadow:var(--shadow)}
+    .product-card .thumb{width:100%;height:140px;border-radius:8px;overflow:hidden;background:#f3f3f3}
+    .product-card h3{margin:0;font-size:16px}
+    .product-card p{margin:0;color:var(--muted);font-size:14px}
+    .product-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}
+
+    /* Process */
+    .process-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:12px}
+    .step{background:var(--card);padding:16px;border-radius:10px;box-shadow:var(--shadow)}
+    .step h4{margin:0 0 8px;color:var(--accent)}
+    .step p{margin:0;color:var(--muted)}
+
+    /* Sertifikasi */
+    .certs-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+    .cert{display:flex;align-items:center;gap:12px;background:#fff;padding:12px;border-radius:10px;box-shadow:var(--shadow)}
+    .cert-icon{width:48px;height:48px;flex:0 0 48px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:#f7f7f7}
+    .cert strong{display:block}
+    .cert .small{color:var(--muted);font-size:13px;margin-top:4px}
+
+    /* Footer / Contact */
+    footer{background:var(--card);padding:20px;border-radius:10px;box-shadow:var(--shadow);margin-top:28px}
+    .footer-grid{display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:start}
+    .contact-form input,.contact-form textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #e6e6e6;margin-bottom:10px}
+
+    /* ===== Responsive ===== */
+    @media (max-width:1100px){
+      .hero{grid-template-columns:1fr 360px}
+      .products-grid{grid-template-columns:repeat(3,1fr)}
+      .about{grid-template-columns:1fr}
+      .footer-grid{grid-template-columns:1fr}
+      .process-row{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:820px){
+      header{padding:10px}
+      .nav-list{display:none}
+      .hamburger{display:inline-flex}
+      .hero{grid-template-columns:1fr;gap:16px}
+      .hero-visual{height:260px}
+      .products-grid{grid-template-columns:repeat(2,1fr)}
+      .process-row{grid-template-columns:1fr}
+      .certs-grid{grid-template-columns:1fr}
+    }
+    @media (max-width:520px){
+      .site{padding:14px}
+      .hero-visual{height:200px}
+      .hero-title{font-size:22px}
+      .products-grid{grid-template-columns:1fr}
+      .product-card .thumb{height:160px}
+      .brand-text .title{font-size:16px}
+      .brand-text .tagline{font-size:12px}
+    }
+
+    /* small helpers */
+    .small{font-size:13px;color:var(--muted)}
+    .muted{color:var(--muted)}
+  </style>
+</head>
+<body>
+  <div class="site" role="main">
+    <!-- Header -->
+    <header role="banner" aria-label="Header utama">
+      <div class="brand" aria-hidden="false">
+        <div class="logo" aria-hidden="true">PN</div>
+        <div class="brand-text" aria-hidden="false">
+          <div class="title">PT Pangan Nusantara</div>
+          <div class="tagline">Spesialis Pangan • Produksi & Ekspor</div>
+        </div>
+      </div>
+
+      <nav class="primary" role="navigation" aria-label="Navigasi utama">
+        <div class="nav-list" role="menubar" aria-label="Menu utama">
+          <a class="nav-link active" href="#about" role="menuitem">Tentang</a>
+          <a class="nav-link" href="#products" role="menuitem">Produk</a>
+          <a class="nav-link" href="#process" role="menuitem">Proses</a>
+          <a class="nav-link" href="#certs" role="menuitem">Sertifikasi</a>
+          <a class="nav-link" href="#contact" role="menuitem">Kontak</a>
+        </div>
+
+        <div class="header-cta" role="group" aria-label="Tombol aksi header">
+          <button class="btn btn-ghost" id="btn-download">Unduh Profil</button>
+          <button class="btn btn-primary" id="btn-contact">Hubungi</button>
+          <button class="hamburger" id="hamburger" aria-label="Buka menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Mobile menu overlay -->
+    <div id="mobile-menu" class="mobile-menu" aria-hidden="true">
+      <div class="mobile-panel" role="dialog" aria-modal="true" aria-label="Menu navigasi">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <div style="display:flex;align-items:center;gap:10px">
+            <div class="logo" style="width:48px;height:48px;font-size:16px">PN</div>
+            <div>
+              <div style="font-weight:700">PT Pangan Nusantara</div>
+              <div class="small muted">Spesialis Pangan</div>
+            </div>
+          </div>
+          <button id="mobile-close" class="btn btn-ghost" aria-label="Tutup menu">Tutup</button>
+        </div>
+
+        <nav style="display:flex;flex-direction:column;gap:8px">
+          <a class="nav-link" href="#about">Tentang</a>
+          <a class="nav-link" href="#products">Produk</a>
+          <a class="nav-link" href="#process">Proses</a>
+          <a class="nav-link" href="#certs">Sertifikasi</a>
+          <a class="nav-link" href="#contact">Kontak</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero" aria-label="Hero">
+      <div class="card" aria-labelledby="hero-title">
+        <span class="kicker">Produsen Pangan Terintegrasi</span>
+        <h1 id="hero-title" class="hero-title">Company Profile — Spesialis Pangan</h1>
+        <p class="lead">Kami memproduksi bahan pangan berkualitas tinggi untuk pasar industri dan ritel, dengan standar keamanan pangan internasional dan rantai pasok terverifikasi.</p>
+
+        <div class="cta-row" role="group" aria-label="Tombol aksi">
+          <button class="btn btn-primary" id="btn-contact-hero">Hubungi Sales</button>
+          <button class="btn btn-ghost" id="btn-download-hero">Unduh Profil</button>
+        </div>
+
+        <div class="stats" aria-hidden="true">
+          <div class="stat"><strong>25+</strong><span class="small">Tahun Pengalaman</span></div>
+          <div class="stat"><strong>1.200</strong><span class="small">Ton/Bulan</span></div>
+          <div class="stat"><strong>30+</strong><span class="small">Negara Tujuan</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual" role="img" aria-label="Ilustrasi fasilitas produksi pangan">
+        <picture>
+          <source srcset="https://picsum.photos/id/1040/1200/800 1200w, https://picsum.photos/id/1040/900/600 900w, https://picsum.photos/id/1040/600/400 600w" sizes="(max-width:820px) 100vw, 480px">
+          <img src="https://picsum.photos/id/1040/1200/800" alt="Fasilitas produksi pangan" loading="lazy">
+        </picture>
+      </div>
+    </section>
+
+    <!-- About & Angka Kunci -->
+    <section id="about" class="section" aria-labelledby="about-title">
+      <h2 id="about-title">Tentang Kami</h2>
+      <div class="about" style="margin-top:12px">
+        <div class="card" aria-labelledby="visi-title">
+          <h3 id="visi-title">Visi & Misi</h3>
+          <p style="margin-top:10px">Menjadi mitra pangan terpercaya melalui inovasi produk, praktik berkelanjutan, dan kepatuhan terhadap standar internasional (ISO, HACCP, Halal).</p>
+          <p class="small" style="margin-top:10px"><strong>Nilai inti:</strong> Keamanan Pangan • Keberlanjutan • Transparansi Rantai Pasok</p>
+        </div>
+
+        <aside class="card" aria-labelledby="key-numbers">
+          <h3 id="key-numbers">Angka Kunci</h3>
+          <div class="key-numbers" style="margin-top:12px">
+            <div class="key-row">
+              <div class="key-value"><strong>3</strong><div class="key-label">Pabrik</div></div>
+              <div style="flex:1">
+                <div style="font-weight:700">Fasilitas Produksi</div>
+                <div class="small muted">Lokasi strategis, kapasitas terukur</div>
+              </div>
+            </div>
+
+            <div class="key-row">
+              <div class="key-value"><strong>1.200</strong><div class="key-label">Ton/Bulan</div></div>
+              <div style="flex:1">
+                <div style="font-weight:700">Kapasitas Produksi</div>
+                <div class="small muted">Skala untuk pasar domestik & ekspor</div>
+              </div>
+            </div>
+
+            <div class="key-row">
+              <div class="key-value"><strong>30+</strong><div class="key-label">Negara</div></div>
+              <div style="flex:1">
+                <div style="font-weight:700">Jaringan Distribusi</div>
+                <div class="small muted">Ekspor ke lebih dari 30 negara</div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Produk Unggulan -->
+    <section id="products" class="section" aria-labelledby="products-title">
+      <h2 id="products-title">Produk Unggulan</h2>
+
+      <div class="products-grid" role="list" aria-label="Daftar produk unggulan">
+        <article class="product-card" role="listitem" data-product="Produk A">
+          <div class="thumb"><img src="https://picsum.photos/id/1080/800/600" alt="Produk A — Tepung Protein Tinggi" loading="lazy"></div>
+          <h3>Produk A — Tepung Protein Tinggi</h3>
+          <p class="small muted">Protein 12%+, kemasan 25kg/50kg, sertifikat COA tersedia.</p>
+          <div class="product-meta"><span class="small">MOQ: 1 ton</span><button class="btn btn-ghost btn-detail">Detail</button></div>
+        </article>
+
+        <article class="product-card" role="listitem" data-product="Produk B">
+          <div class="thumb"><img src="https://picsum.photos/id/1069/800/600" alt="Produk B — Minyak Nabati Olahan" loading="lazy"></div>
+          <h3>Produk B — Minyak Nabati Olahan</h3>
+          <p class="small muted">Refining grade, analisis bebas kontaminan, opsi private label.</p>
+          <div class="product-meta"><span class="small">MOQ: 500 kg</span><button class="btn btn-ghost btn-detail">Detail</button></div>
+        </article>
+
+        <article class="product-card" role="listitem" data-product="Produk C">
+          <div class="thumb"><img src="https://picsum.photos/id/1056/800/600" alt="Produk C — Bumbu Siap Pakai" loading="lazy"></div>
+          <h3>Produk C — Bumbu Siap Pakai</h3>
+          <p class="small muted">Formulasi OEM, shelf life 12 bulan, kemasan fleksibel.</p>
+          <div class="product-meta"><span class="small">MOQ: 200 kg</span><button class="btn btn-ghost btn-detail">Detail</button></div>
+        </article>
+
+        <article class="product-card" role="listitem" data-product="Produk D">
+          <div class="thumb"><img src="https://picsum.photos/id/1074/800/600" alt="Produk D — Snack Sehat" loading="lazy"></div>
+          <h3>Produk D — Snack Sehat</h3>
+          <p class="small muted">Bahan alami, rendah gula, cocok untuk retail modern dan private label.</p>
+          <div class="product-meta"><span class="small">MOQ: 300 kg</span><button class="btn btn-ghost btn-detail">Detail</button></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Proses Produksi -->
+    <section id="process" class="section" aria-labelledby="process-title">
+      <h2 id="process-title">Rantai Pasok & Proses Produksi</h2>
+      <div class="process-row" role="list" aria-label="Langkah proses produksi">
+        <div class="step" role="listitem">
+          <h4>1. Sourcing Bahan Baku</h4>
+          <p class="small muted">Kerjasama petani terverifikasi; audit kualitas bahan baku.</p>
+        </div>
+        <div class="step" role="listitem">
+          <h4>2. Pengolahan</h4>
+          <p class="small muted">Proses higienis dengan kontrol HACCP dan monitoring kualitas.</p>
+        </div>
+        <div class="step" role="listitem">
+          <h4>3. Pengemasan & Distribusi</h4>
+          <p class="small muted">Pengemasan ramah lingkungan; jaringan logistik nasional & ekspor.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sertifikasi -->
+    <section id="certs" class="section" aria-labelledby="certs-title">
+      <h2 id="certs-title">Sertifikasi dan Kualitas</h2>
+      <div class="certs-grid" role="list" aria-label="Daftar sertifikasi">
+        <div class="cert" role="listitem" aria-label="ISO 22000">
+          <div class="cert-icon" aria-hidden="true">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" focusable="false">
+              <path d="M12 2l7 3v5c0 5-3.5 9.7-7 11-3.5-1.3-7-6-7-11V5l7-3z" fill="#F7FBF9"/>
+              <path d="M10 12l2 2 4-4" stroke="#2E8B57" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <strong>ISO 22000</strong>
+            <div class="small">Sistem manajemen keamanan pangan</div>
+          </div>
+        </div>
+
+        <div class="cert" role="listitem" aria-label="HACCP">
+          <div class="cert-icon" aria-hidden="true">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" focusable="false">
+              <circle cx="12" cy="12" r="10" fill="#FFF7F0"/>
+              <path d="M12 8v4l2 2" stroke="#F57C00" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <strong>HACCP</strong>
+            <div class="small">Kontrol bahaya kritis</div>
+          </div>
+        </div>
+
+        <div class="cert" role="listitem" aria-label="Organic">
+          <div class="cert-icon" aria-hidden="true">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" focusable="false">
+              <rect width="24" height="24" rx="6" fill="#F3FFF6"/>
+              <path d="M6 18c4-4 8-4 12-8" stroke="#2E8B57" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8 10c1.5-1.5 3.5-2 6-2" stroke="#2E8B57" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <strong>Organic</strong>
+            <div class="small">Sertifikat organik (opsional)</div>
+          </div>
+        </div>
+
+        <div class="cert" role="listitem" aria-label="Halal">
+          <div class="cert-icon" aria-hidden="true">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" focusable="false">
+              <circle cx="12" cy="12" r="10" fill="#FFF9F3"/>
+              <path d="M8 12c1.2 2 3 3 6 3" stroke="#2E8B57" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <strong>Halal</strong>
+            <div class="small">Sertifikasi untuk pasar domestik & ekspor</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / Footer -->
+    <footer id="contact" aria-labelledby="contact-title">
+      <div class="footer-grid">
+        <div>
+          <h3 id="contact-title">Hubungi Kami</h3>
+          <p class="small" style="margin-top:8px">Untuk permintaan penawaran B2B, kunjungi kantor sales atau isi form di samping.</p>
+          <p class="small" style="margin-top:8px"><strong>Alamat:</strong> Jl. Industri No. 12, Bekasi, Jawa Barat</p>
+          <p class="small"><strong>Email:</strong> sales@pangan-nusantara.co.id</p>
+          <p class="small"><strong>Telp:</strong> +62 21 555 1234</p>
+        </div>
+
+        <form class="contact-form" id="contact-form" aria-label="Form Kontak">
+          <h4>Form Kontak</h4>
+          <input type="text" id="company" name="company" placeholder="Nama Perusahaan" required>
+          <input type="email" id="email" name="email" placeholder="Email" required>
+          <input type="text" id="subject" name="subject" placeholder="Subjek" required>
+          <textarea id="message" name="message" rows="4" placeholder="Pesan / Permintaan" required></textarea>
+          <button type="submit" class="btn btn-primary">Kirim Pesan</button>
+          <p id="form-status" class="small" aria-live="polite" style="margin-top:8px"></p>
+        </form>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Modal root -->
+  <div id="modal-root" aria-hidden="true"></div>
+
+  <script>
+    // Header interactions: mobile menu, smooth scroll, product modal, form handling
+    document.addEventListener('DOMContentLoaded', function () {
+      // Mobile menu toggle
+      const hamburger = document.getElementById('hamburger');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileClose = document.getElementById('mobile-close');
+
+      function openMobile() {
+        mobileMenu.style.display = 'flex';
+        mobileMenu.setAttribute('aria-hidden', 'false');
+        hamburger.setAttribute('aria-expanded', 'true');
+      }
+      function closeMobile() {
+        mobileMenu.style.display = 'none';
+        mobileMenu.setAttribute('aria-hidden', 'true');
+        hamburger.setAttribute('aria-expanded', 'false');
+      }
+      hamburger?.addEventListener('click', openMobile);
+      mobileClose?.addEventListener('click', closeMobile);
+      mobileMenu?.addEventListener('click', (e) => { if (e.target === mobileMenu) closeMobile(); });
+
+      // Smooth scroll to contact
+      const btnContact = document.getElementById('btn-contact');
+      const btnContactHero = document.getElementById('btn-contact-hero');
+      const contactSection = document.getElementById('contact');
+      function scrollToContact() {
+        contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        document.querySelector('#contact-form input')?.focus();
+      }
+      btnContact?.addEventListener('click', scrollToContact);
+      btnContactHero?.addEventListener('click', scrollToContact);
+
+      // Product detail modal
+      function openModal(title, htmlContent = '') {
+        const backdrop = document.createElement('div');
+        backdrop.className = 'modal-backdrop';
+        backdrop.style.position = 'fixed';
+        backdrop.style.inset = '0';
+        backdrop.style.background = 'rgba(8,12,20,0.45)';
+        backdrop.style.display = 'flex';
+        backdrop.style.alignItems = 'center';
+        backdrop.style.justifyContent = 'center';
+        backdrop.style.zIndex = '9999';
+
+        const modal = document.createElement('div');
+        modal.className = 'modal';
+        modal.style.width = 'min(720px,94%)';
+        modal.style.background = '#fff';
+        modal.style.borderRadius = '12px';
+        modal.style.padding = '20px';
+        modal.style.boxShadow = '0 20px 60px rgba(16,24,40,0.5)';
+        modal.setAttribute('role','dialog');
+        modal.setAttribute('aria-modal','true');
+        modal.setAttribute('aria-label',title);
+
+        modal.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+            <h3 style="margin:0">${title}</h3>
+            <button class="btn btn-ghost" aria-label="Tutup modal">Tutup</button>
+          </div>
+          <div>${htmlContent || '<p>Spesifikasi lengkap tersedia setelah permintaan resmi. Silakan hubungi sales.</p>'}</div>
+        `;
+
+        backdrop.appendChild(modal);
+        document.body.appendChild(backdrop);
+        modal.querySelector('button').focus();
+
+        function close() {
+          if (document.body.contains(backdrop)) document.body.removeChild(backdrop);
+          document.removeEventListener('keydown', onKey);
+        }
+        modal.querySelector('button').addEventListener('click', close);
+        backdrop.addEventListener('click', (e) => { if (e.target === backdrop) close(); });
+        function onKey(e) { if (e.key === 'Escape') close(); }
+        document.addEventListener('keydown', onKey);
+      }
+
+      document.querySelectorAll('.btn-detail').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const card = e.target.closest('[data-product]');
+          const name = card?.getAttribute('data-product') || 'Produk';
+          const htmlContent = `
+            <p><strong>${name}</strong></p>
+            <ul>
+              <li>Spesifikasi teknis lengkap</li>
+              <li>Sertifikat analisis (COA) tersedia</li>
+              <li>MOQ dan opsi pengemasan</li>
+            </ul>
+            <p class="small">Hubungi sales untuk dokumen teknis dan sampel.</p>
+          `;
+          openModal(name, htmlContent);
+        });
+      });
+
+      // Contact form: validation + simulated submit
+      const form = document.getElementById('contact-form');
+      const status = document.getElementById('form-status');
+      form?.addEventListener('submit', function (e) {
+        e.preventDefault();
+        status.textContent = '';
+        const company = form.querySelector('#company').value.trim();
+        const email = form.querySelector('#email').value.trim();
+        const subject = form.querySelector('#subject').value.trim();
+        const message = form.querySelector('#message').value.trim();
+
+        if (!company || !email || !subject || !message) {
+          status.textContent = 'Mohon lengkapi semua kolom sebelum mengirim.';
+          return;
+        }
+        const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRe.test(email)) {
+          status.textContent = 'Alamat email tidak valid.';
+          return;
+        }
+
+        status.textContent = 'Mengirim...';
+        setTimeout(() => {
+          status.textContent = 'Pesan terkirim. Tim sales akan menghubungi Anda dalam 1-2 hari kerja.';
+          form.reset();
+        }, 900);
+      });
+
+      // Download placeholders
+      document.getElementById('btn-download')?.addEventListener('click', () => {
+        alert('Fitur unduh akan mengarahkan ke file PDF company profile. Silakan integrasikan file server/URL.');
+      });
+      document.getElementById('btn-download-hero')?.addEventListener('click', () => {
+        alert('Fitur unduh akan mengarahkan ke file PDF company profile. Silakan integrasikan file server/URL.');
+      });
+
+      // Image fallback
+      document.querySelectorAll('img').forEach(img => {
+        img.addEventListener('error', () => {
+          img.src = 'https://via.placeholder.com/800x600?text=Gambar+tidak+tersedia';
+        });
+      });
+
+      // Close mobile menu on navigation click
+      document.querySelectorAll('.mobile-panel .nav-link').forEach(a => {
+        a.addEventListener('click', () => {
+          document.getElementById('mobile-menu').style.display = 'none';
+          hamburger?.setAttribute('aria-expanded', 'false');
+        });
+      });
+    });
+  </script>
+</body>
+</html>
